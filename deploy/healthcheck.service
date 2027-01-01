@@ -1,0 +1,18 @@
+[Unit]
+Description=HTTP endpoint health check
+Documentation=https://github.com/denis-t-s/endpoint-health-checker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/healthcheck --config /etc/healthcheck/endpoints.yaml
+# A WARNING (exit 1) or CRITICAL (exit 2) result makes systemd mark this run as "failed",
+# so `systemctl --failed` and `journalctl -u healthcheck.service` show problems right away.
+
+# Hardening: this job only needs to make outgoing HTTP requests.
+DynamicUser=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes

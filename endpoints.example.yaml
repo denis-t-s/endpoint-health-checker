@@ -1,0 +1,27 @@
+# Copy this file to endpoints.yaml and edit it:  cp endpoints.example.yaml endpoints.yaml
+#
+# Only `name` and `url` are required. Everything else has a default.
+endpoints:
+  # A public page that should always be up and contain a known phrase.
+  - name: example-home
+    url: https://example.com
+    contains: "Example Domain"   # the body must contain this text
+    max_latency_ms: 1500         # slower than this -> WARNING (still reachable)
+    timeout_seconds: 5           # no answer within this time -> CRITICAL
+
+  # A service of your own. Start one with:  python3 -m http.server 8000
+  - name: local-dev-server
+    url: http://127.0.0.1:8000/
+    expected_status: 200         # default; use 204, 404... if that is what "healthy" means
+                                 # (redirects are followed, so this is the final status)
+
+  # Nothing listens on port 9, so this one is meant to fail:
+  # you will see CRITICAL ("connection failed") and exit code 2.
+  - name: nothing-listens-here
+    url: http://127.0.0.1:9/
+    timeout_seconds: 2
+
+  # Self-signed or internal certificate? You can switch verification off per endpoint.
+  # - name: internal-tool
+  #   url: https://tool.internal.example/health
+  #   verify_tls: false
