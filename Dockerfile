@@ -1,4 +1,4 @@
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 # No .pyc files, and unbuffered output so `docker logs` shows lines immediately.
 ENV PYTHONDONTWRITEBYTECODE=1 \
